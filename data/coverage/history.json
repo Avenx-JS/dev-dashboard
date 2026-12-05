@@ -8724,6 +8724,1127 @@
     }
    ],
    "tests": null
+  },
+  {
+   "recordedAt": "2026-12-05T18:40:12.000Z",
+   "source": {
+    "kind": "workflow",
+    "repository": "Avenx-JS/avenx-js",
+    "upstreamCommit": "43a0212a4996ccd732c2e4d02b4ffd4bf1db85d6",
+    "version": "1.0.0-rc.1",
+    "node": "v22.23.5",
+    "runId": "47555037281"
+   },
+   "total": {
+    "statements": {
+     "covered": 80229,
+     "total": 85690,
+     "pct": 93.62
+    },
+    "branches": {
+     "covered": 18755,
+     "total": 21791,
+     "pct": 86.06
+    },
+    "functions": {
+     "covered": 2554,
+     "total": 2725,
+     "pct": 93.72
+    },
+    "lines": {
+     "covered": 80229,
+     "total": 85690,
+     "pct": 93.62
+    }
+   },
+   "directories": [
+    {
+     "path": "bin",
+     "statements": {
+      "covered": 1379,
+      "total": 1521,
+      "pct": 90.66
+     },
+     "branches": {
+      "covered": 432,
+      "total": 481,
+      "pct": 89.81
+     },
+     "functions": {
+      "covered": 38,
+      "total": 39,
+      "pct": 97.43
+     },
+     "lines": {
+      "covered": 1379,
+      "total": 1521,
+      "pct": 90.66
+     }
+    },
+    {
+     "path": "bin/commands",
+     "statements": {
+      "covered": 5595,
+      "total": 5999,
+      "pct": 93.26
+     },
+     "branches": {
+      "covered": 1553,
+      "total": 1831,
+      "pct": 84.81
+     },
+     "functions": {
+      "covered": 159,
+      "total": 159,
+      "pct": 100
+     },
+     "lines": {
+      "covered": 5595,
+      "total": 5999,
+      "pct": 93.26
+     }
+    },
+    {
+     "path": "bin/commands/serve",
+     "statements": {
+      "covered": 509,
+      "total": 524,
+      "pct": 97.13
+     },
+     "branches": {
+      "covered": 118,
+      "total": 133,
+      "pct": 88.72
+     },
+     "functions": {
+      "covered": 27,
+      "total": 27,
+      "pct": 100
+     },
+     "lines": {
+      "covered": 509,
+      "total": 524,
+      "pct": 97.13
+     }
+    },
+    {
+     "path": "bin/commands/serve/inspector",
+     "statements": {
+      "covered": 34,
+      "total": 398,
+      "pct": 8.54
+     },
+     "branches": {
+      "covered": 6,
+      "total": 7,
+      "pct": 85.71
+     },
+     "functions": {
+      "covered": 4,
+      "total": 5,
+      "pct": 80
+     },
+     "lines": {
+      "covered": 34,
+      "total": 398,
+      "pct": 8.54
+     }
+    },
+    {
+     "path": "bin/commands/serve/liveReload",
+     "statements": {
+      "covered": 0,
+      "total": 62,
+      "pct": 0
+     },
+     "branches": {
+      "covered": 0,
+      "total": 1,
+      "pct": 0
+     },
+     "functions": {
+      "covered": 0,
+      "total": 1,
+      "pct": 0
+     },
+     "lines": {
+      "covered": 0,
+      "total": 62,
+      "pct": 0
+     }
+    },
+    {
+     "path": "bin/commands/serve/overlay",
+     "statements": {
+      "covered": 100,
+      "total": 479,
+      "pct": 20.87
+     },
+     "branches": {
+      "covered": 29,
+      "total": 31,
+      "pct": 93.54
+     },
+     "functions": {
+      "covered": 5,
+      "total": 6,
+      "pct": 83.33
+     },
+     "lines": {
+      "covered": 100,
+      "total": 479,
+      "pct": 20.87
+     }
+    },
+    {
+     "path": "lib",
+     "statements": {
+      "covered": 1629,
+      "total": 1692,
+      "pct": 96.27
+     },
+     "branches": {
+      "covered": 466,
+      "total": 512,
+      "pct": 91.01
+     },
+     "functions": {
+      "covered": 47,
+      "total": 54,
+      "pct": 87.03
+     },
+     "lines": {
+      "covered": 1629,
+      "total": 1692,
+      "pct": 96.27
+     }
+    },
+    {
+     "path": "lib/bundler",
+     "statements": {
+      "covered": 3459,
+      "total": 3566,
+      "pct": 96.99
+     },
+     "branches": {
+      "covered": 789,
+      "total": 886,
+      "pct": 89.05
+     },
+     "functions": {
+      "covered": 90,
+      "total": 90,
+      "pct": 100
+     },
+     "lines": {
+      "covered": 3459,
+      "total": 3566,
+      "pct": 96.99
+     }
+    },
+    {
+     "path": "lib/compiler",
+     "statements": {
+      "covered": 7936,
+      "total": 8267,
+      "pct": 95.99
+     },
+     "branches": {
+      "covered": 1731,
+      "total": 2033,
+      "pct": 85.14
+     },
+     "functions": {
+      "covered": 224,
+      "total": 239,
+      "pct": 93.72
+     },
+     "lines": {
+      "covered": 7936,
+      "total": 8267,
+      "pct": 95.99
+     }
+    },
+    {
+     "path": "lib/compiler/atlas",
+     "statements": {
+      "covered": 4302,
+      "total": 4490,
+      "pct": 95.81
+     },
+     "branches": {
+      "covered": 1037,
+      "total": 1291,
+      "pct": 80.32
+     },
+     "functions": {
+      "covered": 113,
+      "total": 120,
+      "pct": 94.16
+     },
+     "lines": {
+      "covered": 4302,
+      "total": 4490,
+      "pct": 95.81
+     }
+    },
+    {
+     "path": "lib/compiler/atlas/resolve",
+     "statements": {
+      "covered": 1080,
+      "total": 1108,
+      "pct": 97.47
+     },
+     "branches": {
+      "covered": 441,
+      "total": 466,
+      "pct": 94.63
+     },
+     "functions": {
+      "covered": 17,
+      "total": 17,
+      "pct": 100
+     },
+     "lines": {
+      "covered": 1080,
+      "total": 1108,
+      "pct": 97.47
+     }
+    },
+    {
+     "path": "lib/compiler/build",
+     "statements": {
+      "covered": 888,
+      "total": 894,
+      "pct": 99.32
+     },
+     "branches": {
+      "covered": 265,
+      "total": 277,
+      "pct": 95.66
+     },
+     "functions": {
+      "covered": 32,
+      "total": 32,
+      "pct": 100
+     },
+     "lines": {
+      "covered": 888,
+      "total": 894,
+      "pct": 99.32
+     }
+    },
+    {
+     "path": "lib/compiler/build/units",
+     "statements": {
+      "covered": 532,
+      "total": 535,
+      "pct": 99.43
+     },
+     "branches": {
+      "covered": 143,
+      "total": 154,
+      "pct": 92.85
+     },
+     "functions": {
+      "covered": 12,
+      "total": 12,
+      "pct": 100
+     },
+     "lines": {
+      "covered": 532,
+      "total": 535,
+      "pct": 99.43
+     }
+    },
+    {
+     "path": "lib/compiler/bundle",
+     "statements": {
+      "covered": 411,
+      "total": 428,
+      "pct": 96.02
+     },
+     "branches": {
+      "covered": 90,
+      "total": 107,
+      "pct": 84.11
+     },
+     "functions": {
+      "covered": 11,
+      "total": 12,
+      "pct": 91.66
+     },
+     "lines": {
+      "covered": 411,
+      "total": 428,
+      "pct": 96.02
+     }
+    },
+    {
+     "path": "lib/compiler/codegen",
+     "statements": {
+      "covered": 1999,
+      "total": 2089,
+      "pct": 95.69
+     },
+     "branches": {
+      "covered": 505,
+      "total": 581,
+      "pct": 86.91
+     },
+     "functions": {
+      "covered": 48,
+      "total": 50,
+      "pct": 96
+     },
+     "lines": {
+      "covered": 1999,
+      "total": 2089,
+      "pct": 95.69
+     }
+    },
+    {
+     "path": "lib/compiler/diagnostics",
+     "statements": {
+      "covered": 377,
+      "total": 399,
+      "pct": 94.48
+     },
+     "branches": {
+      "covered": 123,
+      "total": 146,
+      "pct": 84.24
+     },
+     "functions": {
+      "covered": 14,
+      "total": 16,
+      "pct": 87.5
+     },
+     "lines": {
+      "covered": 377,
+      "total": 399,
+      "pct": 94.48
+     }
+    },
+    {
+     "path": "lib/compiler/errors",
+     "statements": {
+      "covered": 200,
+      "total": 204,
+      "pct": 98.03
+     },
+     "branches": {
+      "covered": 48,
+      "total": 51,
+      "pct": 94.11
+     },
+     "functions": {
+      "covered": 5,
+      "total": 7,
+      "pct": 71.42
+     },
+     "lines": {
+      "covered": 200,
+      "total": 204,
+      "pct": 98.03
+     }
+    },
+    {
+     "path": "lib/compiler/ir",
+     "statements": {
+      "covered": 2007,
+      "total": 2074,
+      "pct": 96.76
+     },
+     "branches": {
+      "covered": 492,
+      "total": 564,
+      "pct": 87.23
+     },
+     "functions": {
+      "covered": 59,
+      "total": 60,
+      "pct": 98.33
+     },
+     "lines": {
+      "covered": 2007,
+      "total": 2074,
+      "pct": 96.76
+     }
+    },
+    {
+     "path": "lib/compiler/parser",
+     "statements": {
+      "covered": 2177,
+      "total": 2262,
+      "pct": 96.24
+     },
+     "branches": {
+      "covered": 584,
+      "total": 646,
+      "pct": 90.4
+     },
+     "functions": {
+      "covered": 46,
+      "total": 47,
+      "pct": 97.87
+     },
+     "lines": {
+      "covered": 2177,
+      "total": 2262,
+      "pct": 96.24
+     }
+    },
+    {
+     "path": "lib/compiler/parser/directives",
+     "statements": {
+      "covered": 1054,
+      "total": 1111,
+      "pct": 94.86
+     },
+     "branches": {
+      "covered": 292,
+      "total": 310,
+      "pct": 94.19
+     },
+     "functions": {
+      "covered": 24,
+      "total": 24,
+      "pct": 100
+     },
+     "lines": {
+      "covered": 1054,
+      "total": 1111,
+      "pct": 94.86
+     }
+    },
+    {
+     "path": "lib/compiler/parser/js",
+     "statements": {
+      "covered": 4184,
+      "total": 4271,
+      "pct": 97.96
+     },
+     "branches": {
+      "covered": 1376,
+      "total": 1502,
+      "pct": 91.61
+     },
+     "functions": {
+      "covered": 239,
+      "total": 241,
+      "pct": 99.17
+     },
+     "lines": {
+      "covered": 4184,
+      "total": 4271,
+      "pct": 97.96
+     }
+    },
+    {
+     "path": "lib/compiler/parser/validate",
+     "statements": {
+      "covered": 1549,
+      "total": 1596,
+      "pct": 97.05
+     },
+     "branches": {
+      "covered": 456,
+      "total": 543,
+      "pct": 83.97
+     },
+     "functions": {
+      "covered": 31,
+      "total": 31,
+      "pct": 100
+     },
+     "lines": {
+      "covered": 1549,
+      "total": 1596,
+      "pct": 97.05
+     }
+    },
+    {
+     "path": "lib/compiler/render",
+     "statements": {
+      "covered": 181,
+      "total": 181,
+      "pct": 100
+     },
+     "branches": {
+      "covered": 9,
+      "total": 9,
+      "pct": 100
+     },
+     "functions": {
+      "covered": 2,
+      "total": 2,
+      "pct": 100
+     },
+     "lines": {
+      "covered": 181,
+      "total": 181,
+      "pct": 100
+     }
+    },
+    {
+     "path": "lib/compiler/rewind",
+     "statements": {
+      "covered": 687,
+      "total": 717,
+      "pct": 95.81
+     },
+     "branches": {
+      "covered": 101,
+      "total": 138,
+      "pct": 73.18
+     },
+     "functions": {
+      "covered": 17,
+      "total": 17,
+      "pct": 100
+     },
+     "lines": {
+      "covered": 687,
+      "total": 717,
+      "pct": 95.81
+     }
+    },
+    {
+     "path": "lib/compiler/rules",
+     "statements": {
+      "covered": 1020,
+      "total": 1054,
+      "pct": 96.77
+     },
+     "branches": {
+      "covered": 234,
+      "total": 281,
+      "pct": 83.27
+     },
+     "functions": {
+      "covered": 15,
+      "total": 17,
+      "pct": 88.23
+     },
+     "lines": {
+      "covered": 1020,
+      "total": 1054,
+      "pct": 96.77
+     }
+    },
+    {
+     "path": "lib/compiler/style",
+     "statements": {
+      "covered": 936,
+      "total": 960,
+      "pct": 97.5
+     },
+     "branches": {
+      "covered": 258,
+      "total": 277,
+      "pct": 93.14
+     },
+     "functions": {
+      "covered": 34,
+      "total": 34,
+      "pct": 100
+     },
+     "lines": {
+      "covered": 936,
+      "total": 960,
+      "pct": 97.5
+     }
+    },
+    {
+     "path": "lib/compiler/utils",
+     "statements": {
+      "covered": 217,
+      "total": 219,
+      "pct": 99.08
+     },
+     "branches": {
+      "covered": 90,
+      "total": 92,
+      "pct": 97.82
+     },
+     "functions": {
+      "covered": 4,
+      "total": 4,
+      "pct": 100
+     },
+     "lines": {
+      "covered": 217,
+      "total": 219,
+      "pct": 99.08
+     }
+    },
+    {
+     "path": "lib/core",
+     "statements": {
+      "covered": 210,
+      "total": 210,
+      "pct": 100
+     },
+     "branches": {
+      "covered": 3,
+      "total": 3,
+      "pct": 100
+     },
+     "functions": {
+      "covered": 0,
+      "total": 0,
+      "pct": 100
+     },
+     "lines": {
+      "covered": 210,
+      "total": 210,
+      "pct": 100
+     }
+    },
+    {
+     "path": "lib/core/diagnostics",
+     "statements": {
+      "covered": 197,
+      "total": 218,
+      "pct": 90.36
+     },
+     "branches": {
+      "covered": 35,
+      "total": 51,
+      "pct": 68.62
+     },
+     "functions": {
+      "covered": 3,
+      "total": 3,
+      "pct": 100
+     },
+     "lines": {
+      "covered": 197,
+      "total": 218,
+      "pct": 90.36
+     }
+    },
+    {
+     "path": "lib/core/diagnostics/catalogue",
+     "statements": {
+      "covered": 2483,
+      "total": 2487,
+      "pct": 99.83
+     },
+     "branches": {
+      "covered": 34,
+      "total": 37,
+      "pct": 91.89
+     },
+     "functions": {
+      "covered": 4,
+      "total": 4,
+      "pct": 100
+     },
+     "lines": {
+      "covered": 2483,
+      "total": 2487,
+      "pct": 99.83
+     }
+    },
+    {
+     "path": "lib/core/events",
+     "statements": {
+      "covered": 711,
+      "total": 723,
+      "pct": 98.34
+     },
+     "branches": {
+      "covered": 203,
+      "total": 224,
+      "pct": 90.62
+     },
+     "functions": {
+      "covered": 27,
+      "total": 27,
+      "pct": 100
+     },
+     "lines": {
+      "covered": 711,
+      "total": 723,
+      "pct": 98.34
+     }
+    },
+    {
+     "path": "lib/core/expression",
+     "statements": {
+      "covered": 2393,
+      "total": 2581,
+      "pct": 92.71
+     },
+     "branches": {
+      "covered": 584,
+      "total": 705,
+      "pct": 82.83
+     },
+     "functions": {
+      "covered": 76,
+      "total": 80,
+      "pct": 95
+     },
+     "lines": {
+      "covered": 2393,
+      "total": 2581,
+      "pct": 92.71
+     }
+    },
+    {
+     "path": "lib/core/language",
+     "statements": {
+      "covered": 511,
+      "total": 517,
+      "pct": 98.83
+     },
+     "branches": {
+      "covered": 28,
+      "total": 30,
+      "pct": 93.33
+     },
+     "functions": {
+      "covered": 7,
+      "total": 7,
+      "pct": 100
+     },
+     "lines": {
+      "covered": 511,
+      "total": 517,
+      "pct": 98.83
+     }
+    },
+    {
+     "path": "lib/core/reactive",
+     "statements": {
+      "covered": 2981,
+      "total": 3194,
+      "pct": 93.33
+     },
+     "branches": {
+      "covered": 485,
+      "total": 593,
+      "pct": 81.78
+     },
+     "functions": {
+      "covered": 122,
+      "total": 141,
+      "pct": 86.52
+     },
+     "lines": {
+      "covered": 2981,
+      "total": 3194,
+      "pct": 93.33
+     }
+    },
+    {
+     "path": "lib/core/reactive/proxy",
+     "statements": {
+      "covered": 846,
+      "total": 969,
+      "pct": 87.3
+     },
+     "branches": {
+      "covered": 300,
+      "total": 329,
+      "pct": 91.18
+     },
+     "functions": {
+      "covered": 22,
+      "total": 22,
+      "pct": 100
+     },
+     "lines": {
+      "covered": 846,
+      "total": 969,
+      "pct": 87.3
+     }
+    },
+    {
+     "path": "lib/core/renderer",
+     "statements": {
+      "covered": 2541,
+      "total": 2660,
+      "pct": 95.52
+     },
+     "branches": {
+      "covered": 536,
+      "total": 632,
+      "pct": 84.81
+     },
+     "functions": {
+      "covered": 90,
+      "total": 94,
+      "pct": 95.74
+     },
+     "lines": {
+      "covered": 2541,
+      "total": 2660,
+      "pct": 95.52
+     }
+    },
+    {
+     "path": "lib/core/renderer/patch",
+     "statements": {
+      "covered": 797,
+      "total": 866,
+      "pct": 92.03
+     },
+     "branches": {
+      "covered": 224,
+      "total": 264,
+      "pct": 84.84
+     },
+     "functions": {
+      "covered": 27,
+      "total": 28,
+      "pct": 96.42
+     },
+     "lines": {
+      "covered": 797,
+      "total": 866,
+      "pct": 92.03
+     }
+    },
+    {
+     "path": "lib/core/renderer/program",
+     "statements": {
+      "covered": 2556,
+      "total": 2737,
+      "pct": 93.38
+     },
+     "branches": {
+      "covered": 540,
+      "total": 652,
+      "pct": 82.82
+     },
+     "functions": {
+      "covered": 100,
+      "total": 106,
+      "pct": 94.33
+     },
+     "lines": {
+      "covered": 2556,
+      "total": 2737,
+      "pct": 93.38
+     }
+    },
+    {
+     "path": "lib/core/runtime",
+     "statements": {
+      "covered": 8273,
+      "total": 8693,
+      "pct": 95.16
+     },
+     "branches": {
+      "covered": 1730,
+      "total": 2048,
+      "pct": 84.47
+     },
+     "functions": {
+      "covered": 350,
+      "total": 387,
+      "pct": 90.43
+     },
+     "lines": {
+      "covered": 8273,
+      "total": 8693,
+      "pct": 95.16
+     }
+    },
+    {
+     "path": "lib/core/runtime/component",
+     "statements": {
+      "covered": 1661,
+      "total": 1929,
+      "pct": 86.1
+     },
+     "branches": {
+      "covered": 427,
+      "total": 490,
+      "pct": 87.14
+     },
+     "functions": {
+      "covered": 65,
+      "total": 74,
+      "pct": 87.83
+     },
+     "lines": {
+      "covered": 1661,
+      "total": 1929,
+      "pct": 86.1
+     }
+    },
+    {
+     "path": "lib/core/runtime/navigation",
+     "statements": {
+      "covered": 427,
+      "total": 460,
+      "pct": 92.82
+     },
+     "branches": {
+      "covered": 82,
+      "total": 93,
+      "pct": 88.17
+     },
+     "functions": {
+      "covered": 31,
+      "total": 44,
+      "pct": 70.45
+     },
+     "lines": {
+      "covered": 427,
+      "total": 460,
+      "pct": 92.82
+     }
+    },
+    {
+     "path": "lib/core/security",
+     "statements": {
+      "covered": 1568,
+      "total": 1673,
+      "pct": 93.72
+     },
+     "branches": {
+      "covered": 302,
+      "total": 351,
+      "pct": 86.03
+     },
+     "functions": {
+      "covered": 52,
+      "total": 54,
+      "pct": 96.29
+     },
+     "lines": {
+      "covered": 1568,
+      "total": 1673,
+      "pct": 93.72
+     }
+    },
+    {
+     "path": "lib/core/testing",
+     "statements": {
+      "covered": 1047,
+      "total": 1396,
+      "pct": 75
+     },
+     "branches": {
+      "covered": 216,
+      "total": 310,
+      "pct": 69.67
+     },
+     "functions": {
+      "covered": 46,
+      "total": 56,
+      "pct": 82.14
+     },
+     "lines": {
+      "covered": 1047,
+      "total": 1396,
+      "pct": 75
+     }
+    },
+    {
+     "path": "lib/core/tooling",
+     "statements": {
+      "covered": 1285,
+      "total": 1586,
+      "pct": 81.02
+     },
+     "branches": {
+      "covered": 190,
+      "total": 241,
+      "pct": 78.83
+     },
+     "functions": {
+      "covered": 37,
+      "total": 52,
+      "pct": 71.15
+     },
+     "lines": {
+      "covered": 1285,
+      "total": 1586,
+      "pct": 81.02
+     }
+    },
+    {
+     "path": "lib/core/trace",
+     "statements": {
+      "covered": 4044,
+      "total": 4330,
+      "pct": 93.39
+     },
+     "branches": {
+      "covered": 783,
+      "total": 958,
+      "pct": 81.73
+     },
+     "functions": {
+      "covered": 137,
+      "total": 142,
+      "pct": 96.47
+     },
+     "lines": {
+      "covered": 4044,
+      "total": 4330,
+      "pct": 93.39
+     }
+    },
+    {
+     "path": "lib/core/utils",
+     "statements": {
+      "covered": 1044,
+      "total": 1101,
+      "pct": 94.82
+     },
+     "branches": {
+      "covered": 346,
+      "total": 368,
+      "pct": 94.02
+     },
+     "functions": {
+      "covered": 37,
+      "total": 37,
+      "pct": 100
+     },
+     "lines": {
+      "covered": 1044,
+      "total": 1101,
+      "pct": 94.82
+     }
+    },
+    {
+     "path": "lib/core/validation",
+     "statements": {
+      "covered": 212,
+      "total": 260,
+      "pct": 81.53
+     },
+     "branches": {
+      "covered": 39,
+      "total": 62,
+      "pct": 62.9
+     },
+     "functions": {
+      "covered": 4,
+      "total": 4,
+      "pct": 100
+     },
+     "lines": {
+      "covered": 212,
+      "total": 260,
+      "pct": 81.53
+     }
+    }
+   ],
+   "tests": {
+    "total": 474,
+    "passed": 468,
+    "failed": 6
+   }
   }
  ]
 }
