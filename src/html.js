@@ -53,6 +53,8 @@ const ICONS = {
   ok: '<path d="M3.5 8.5l3 3 6-7" />',
   warn: '<path d="M8 3v6M8 11.5v.5" />',
   fail: '<path d="M4.5 4.5l7 7M11.5 4.5l-7 7" />',
+  clock: '<circle cx="8" cy="8" r="5.5" /><path d="M8 5v3l2 1.5" />',
+  question: '<path d="M5.8 6a2.2 2.2 0 1 1 3.2 2c-.7.4-1 .8-1 1.5M8 12v.3" />',
   info: '<path d="M8 7v5M8 4.5v.5" />',
   ext: '<path d="M6 3H3v10h10v-3M9 3h4v4M13 3L7 9" />',
 };

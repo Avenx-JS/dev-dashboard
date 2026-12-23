@@ -80,7 +80,7 @@ if (fs.existsSync(notFound)) {
   }
 } else problems.push('404.html missing');
 
-for (const required of ['index.html', 'docs/index.html', 'coverage/index.html', 'benchmarks/index.html', 'benchmarks/results.json', 'assets/styles.css', 'assets/app.js', 'assets/search-index.json', 'data/coverage-history.json', 'data/benchmarks-history.json', '.nojekyll']) {
+for (const required of ['index.html', 'roadmap/index.html', 'docs/index.html', 'coverage/index.html', 'benchmarks/index.html', 'benchmarks/results.json', 'assets/styles.css', 'assets/app.js', 'assets/search-index.json', 'data/coverage-history.json', 'data/benchmarks-history.json', 'data/roadmap-history.json', '.nojekyll']) {
   if (!fs.existsSync(path.join(dir, required))) problems.push(`required file missing: ${required}`);
 }
 

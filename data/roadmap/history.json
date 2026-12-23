@@ -1,0 +1,469 @@
+{
+ "schemaVersion": 1,
+ "runs": [
+  {
+   "recordedAt": "2026-12-23T11:10:37.943Z",
+   "points": {
+    "done": 0,
+    "total": 302
+   },
+   "milestones": [
+    {
+     "repository": "avenx-js",
+     "number": 1,
+     "title": "v1.0.0-rc.2 – Release candidate 2",
+     "dueOn": "2027-01-15T00:00:00Z",
+     "closedAt": null,
+     "status": "on-track",
+     "issues": {
+      "open": 10,
+      "done": 0
+     },
+     "points": {
+      "done": 0,
+      "total": 24
+     },
+     "forecast": {
+      "p50": "2026-12-26T19:01:07.645Z",
+      "p85": "2026-12-30T11:10:37.943Z"
+     }
+    },
+    {
+     "repository": "avenx-js",
+     "number": 2,
+     "title": "v1.0.0 – Stable release",
+     "dueOn": "2027-01-31T00:00:00Z",
+     "closedAt": null,
+     "status": "upcoming",
+     "issues": {
+      "open": 3,
+      "done": 0
+     },
+     "points": {
+      "done": 0,
+      "total": 7
+     },
+     "forecast": {
+      "p50": "2027-01-17T01:50:46.152Z",
+      "p85": "2027-01-18T00:59:59.999Z"
+     }
+    },
+    {
+     "repository": "avenx-js",
+     "number": 3,
+     "title": "v1.1 – Forms, events & routing",
+     "dueOn": "2027-03-31T00:00:00Z",
+     "closedAt": null,
+     "status": "upcoming",
+     "issues": {
+      "open": 11,
+      "done": 0
+     },
+     "points": {
+      "done": 0,
+      "total": 36
+     },
+     "forecast": {
+      "p50": "2027-02-05T17:54:11.687Z",
+      "p85": "2027-02-08T18:39:30.602Z"
+     }
+    },
+    {
+     "repository": "avenx-js",
+     "number": 4,
+     "title": "v1.2 – Developer tooling & plugins",
+     "dueOn": "2027-05-28T00:00:00Z",
+     "closedAt": null,
+     "status": "upcoming",
+     "issues": {
+      "open": 10,
+      "done": 0
+     },
+     "points": {
+      "done": 0,
+      "total": 43
+     },
+     "forecast": {
+      "p50": "2027-04-07T12:32:21.055Z",
+      "p85": "2027-04-10T11:31:07.545Z"
+     }
+    },
+    {
+     "repository": "avenx-js",
+     "number": 5,
+     "title": "v1.3 – Rendering & architecture",
+     "dueOn": "2027-08-31T00:00:00Z",
+     "closedAt": null,
+     "status": "upcoming",
+     "issues": {
+      "open": 5,
+      "done": 0
+     },
+     "points": {
+      "done": 0,
+      "total": 30
+     },
+     "forecast": {
+      "p50": "2027-06-02T12:32:21.055Z",
+      "p85": "2027-06-04T14:56:50.402Z"
+     }
+    },
+    {
+     "repository": "avenx-js",
+     "number": 6,
+     "title": "v2.0 – Direction",
+     "dueOn": "2027-12-17T00:00:00Z",
+     "closedAt": null,
+     "status": "upcoming",
+     "issues": {
+      "open": 1,
+      "done": 0
+     },
+     "points": {
+      "done": 0,
+      "total": 3
+     },
+     "forecast": {
+      "p50": "2027-09-01T09:58:48.711Z",
+      "p85": "2027-09-01T15:25:29.642Z"
+     }
+    },
+    {
+     "repository": "language-server",
+     "number": 5,
+     "title": "v0.1.0 – First npm release",
+     "dueOn": "2027-01-22T00:00:00Z",
+     "closedAt": null,
+     "status": "insufficient",
+     "issues": {
+      "open": 1,
+      "done": 0
+     },
+     "points": {
+      "done": 0,
+      "total": 3
+     },
+     "forecast": null
+    },
+    {
+     "repository": "language-server",
+     "number": 6,
+     "title": "v0.2.0 – Avenx 1.0 support",
+     "dueOn": "2027-02-12T00:00:00Z",
+     "closedAt": null,
+     "status": "upcoming",
+     "issues": {
+      "open": 1,
+      "done": 0
+     },
+     "points": {
+      "done": 0,
+      "total": 3
+     },
+     "forecast": null
+    },
+    {
+     "repository": "language-server",
+     "number": 7,
+     "title": "v0.3.0 – Avenx 1.1 syntax",
+     "dueOn": "2027-04-30T00:00:00Z",
+     "closedAt": null,
+     "status": "upcoming",
+     "issues": {
+      "open": 1,
+      "done": 0
+     },
+     "points": {
+      "done": 0,
+      "total": 8
+     },
+     "forecast": null
+    },
+    {
+     "repository": "language-server",
+     "number": 8,
+     "title": "v1.0.0 – Stable server",
+     "dueOn": "2027-09-30T00:00:00Z",
+     "closedAt": null,
+     "status": "upcoming",
+     "issues": {
+      "open": 3,
+      "done": 0
+     },
+     "points": {
+      "done": 0,
+      "total": 19
+     },
+     "forecast": null
+    },
+    {
+     "repository": "vscode-extension",
+     "number": 1,
+     "title": "v0.2.0 – First Marketplace release",
+     "dueOn": "2027-01-29T00:00:00Z",
+     "closedAt": null,
+     "status": "insufficient",
+     "issues": {
+      "open": 2,
+      "done": 0
+     },
+     "points": {
+      "done": 0,
+      "total": 4
+     },
+     "forecast": null
+    },
+    {
+     "repository": "vscode-extension",
+     "number": 2,
+     "title": "v0.4.0 – Avenx 1.1 syntax",
+     "dueOn": "2027-05-14T00:00:00Z",
+     "closedAt": null,
+     "status": "upcoming",
+     "issues": {
+      "open": 1,
+      "done": 0
+     },
+     "points": {
+      "done": 0,
+      "total": 3
+     },
+     "forecast": null
+    },
+    {
+     "repository": "vscode-extension",
+     "number": 3,
+     "title": "v0.6.0 – Community sign-in in production",
+     "dueOn": "2027-07-09T00:00:00Z",
+     "closedAt": null,
+     "status": "upcoming",
+     "issues": {
+      "open": 1,
+      "done": 0
+     },
+     "points": {
+      "done": 0,
+      "total": 1
+     },
+     "forecast": null
+    },
+    {
+     "repository": "vscode-extension",
+     "number": 4,
+     "title": "v1.0.0 – Stable extension",
+     "dueOn": "2027-10-29T00:00:00Z",
+     "closedAt": null,
+     "status": "upcoming",
+     "issues": {
+      "open": 1,
+      "done": 0
+     },
+     "points": {
+      "done": 0,
+      "total": 3
+     },
+     "forecast": null
+    },
+    {
+     "repository": "community",
+     "number": 1,
+     "title": "Security & API hardening",
+     "dueOn": "2027-01-31T00:00:00Z",
+     "closedAt": null,
+     "status": "on-track",
+     "issues": {
+      "open": 12,
+      "done": 0
+     },
+     "points": {
+      "done": 0,
+      "total": 22
+     },
+     "forecast": {
+      "p50": "2027-01-01T12:42:56.404Z",
+      "p85": "2027-01-10T03:50:37.943Z"
+     }
+    },
+    {
+     "repository": "community",
+     "number": 2,
+     "title": "Web client – Core features",
+     "dueOn": "2027-04-16T00:00:00Z",
+     "closedAt": null,
+     "status": "upcoming",
+     "issues": {
+      "open": 6,
+      "done": 0
+     },
+     "points": {
+      "done": 0,
+      "total": 28
+     },
+     "forecast": {
+      "p50": "2027-02-11T23:46:26.567Z",
+      "p85": "2027-02-20T10:28:41.707Z"
+     }
+    },
+    {
+     "repository": "community",
+     "number": 3,
+     "title": "Public beta",
+     "dueOn": "2027-06-30T00:00:00Z",
+     "closedAt": null,
+     "status": "upcoming",
+     "issues": {
+      "open": 4,
+      "done": 0
+     },
+     "points": {
+      "done": 0,
+      "total": 22
+     },
+     "forecast": {
+      "p50": "2027-04-24T10:35:01.876Z",
+      "p85": "2027-05-04T10:17:17.943Z"
+     }
+    },
+    {
+     "repository": "community",
+     "number": 4,
+     "title": "v1.0 – Administration & scale",
+     "dueOn": "2027-10-29T00:00:00Z",
+     "closedAt": null,
+     "status": "upcoming",
+     "issues": {
+      "open": 3,
+      "done": 0
+     },
+     "points": {
+      "done": 0,
+      "total": 14
+     },
+     "forecast": {
+      "p50": "2027-07-08T06:13:19.999Z",
+      "p85": "2027-07-15T16:10:28.325Z"
+     }
+    },
+    {
+     "repository": "dev-dashboard",
+     "number": 1,
+     "title": "Roadmap & progress tracking",
+     "dueOn": "2027-01-15T00:00:00Z",
+     "closedAt": null,
+     "status": "insufficient",
+     "issues": {
+      "open": 2,
+      "done": 0
+     },
+     "points": {
+      "done": 0,
+      "total": 9
+     },
+     "forecast": null
+    },
+    {
+     "repository": "dev-dashboard",
+     "number": 2,
+     "title": "Ecosystem quality metrics",
+     "dueOn": "2027-04-30T00:00:00Z",
+     "closedAt": null,
+     "status": "upcoming",
+     "issues": {
+      "open": 2,
+      "done": 0
+     },
+     "points": {
+      "done": 0,
+      "total": 6
+     },
+     "forecast": null
+    },
+    {
+     "repository": "dev-dashboard",
+     "number": 3,
+     "title": "Forecast review",
+     "dueOn": "2027-09-30T00:00:00Z",
+     "closedAt": null,
+     "status": "upcoming",
+     "issues": {
+      "open": 1,
+      "done": 0
+     },
+     "points": {
+      "done": 0,
+      "total": 3
+     },
+     "forecast": null
+    },
+    {
+     "repository": "blog",
+     "number": 1,
+     "title": "Avenx.js 1.0 launch",
+     "dueOn": "2027-01-31T00:00:00Z",
+     "closedAt": null,
+     "status": "insufficient",
+     "issues": {
+      "open": 4,
+      "done": 0
+     },
+     "points": {
+      "done": 0,
+      "total": 6
+     },
+     "forecast": null
+    },
+    {
+     "repository": "blog",
+     "number": 2,
+     "title": "Editor tooling & Avenx.js 1.1",
+     "dueOn": "2027-04-09T00:00:00Z",
+     "closedAt": null,
+     "status": "upcoming",
+     "issues": {
+      "open": 2,
+      "done": 0
+     },
+     "points": {
+      "done": 0,
+      "total": 2
+     },
+     "forecast": null
+    },
+    {
+     "repository": "blog",
+     "number": 3,
+     "title": "Community platform launch",
+     "dueOn": "2027-07-02T00:00:00Z",
+     "closedAt": null,
+     "status": "upcoming",
+     "issues": {
+      "open": 1,
+      "done": 0
+     },
+     "points": {
+      "done": 0,
+      "total": 1
+     },
+     "forecast": null
+    },
+    {
+     "repository": "blog",
+     "number": 4,
+     "title": "Hacktoberfest & 2027 in review",
+     "dueOn": "2027-12-17T00:00:00Z",
+     "closedAt": null,
+     "status": "upcoming",
+     "issues": {
+      "open": 2,
+      "done": 0
+     },
+     "points": {
+      "done": 0,
+      "total": 2
+     },
+     "forecast": null
+    }
+   ]
+  }
+ ]
+}

@@ -18,6 +18,9 @@ import { layout } from '../src/layout.js';
 import { overviewPage } from '../src/pages/overview.js';
 import { coveragePage } from '../src/pages/coverage.js';
 import { benchmarksPages, legacyResultsJson } from '../src/pages/benchmarks.js';
+import { roadmapPages } from '../src/pages/roadmap.js';
+import { buildRoadmap, snapshot } from './lib/roadmap-model.js';
+import { REPOSITORIES } from './lib/roadmap-source.js';
 import { indexDocs, docsPages, docsSidebar, searchIndex, legacyRedirects } from '../src/pages/docs.js';
 
 const argv = process.argv.slice(2);
@@ -33,6 +36,10 @@ const coverage = readJson(path.join(collected, 'coverage.json'));
 const benchCurrent = readJson(path.join(collected, 'benchmarks.json'));
 const coverageHistory = readHistory('coverage');
 const benchHistory = readHistory('benchmarks');
+const roadmapHistory = readHistory('roadmap');
+const roadmapSource = readJson(path.join(collected, 'roadmap.json'));
+const roadmapStatus = readJson(path.join(collected, 'roadmap-status.json'));
+const roadmap = roadmapSource ? buildRoadmap(roadmapSource, roadmapHistory) : null;
 const legacyDocs = readJson(path.join(DATA_DIR, 'legacy', 'dev-docs-pages.json'));
 const reportDir = path.join(collected, 'coverage-report');
 const hasReport = fs.existsSync(path.join(reportDir, 'index.html'));
@@ -60,7 +67,12 @@ const writeData = (p, data) => {
 };
 
 // ---------------------------------------------------------------- overview
-writePage('', layout({ title: '', section: 'overview', site, body: overviewPage({ meta, docs, coverage, coverageHistory, benchHistory, benchCurrent }) }));
+writePage('', layout({ title: '', section: 'overview', site, body: overviewPage({ meta, docs, coverage, coverageHistory, benchHistory, benchCurrent, roadmap }) }));
+
+// ---------------------------------------------------------------- roadmap
+for (const p of roadmapPages({ roadmap, history: roadmapHistory, status: roadmapStatus, repositories: REPOSITORIES })) {
+  writePage(p.path, layout({ title: p.title, section: 'roadmap', site, body: p.body }));
+}
 
 // ---------------------------------------------------------------- docs
 let redirects = {};
@@ -90,6 +102,8 @@ writeData('benchmarks/results.json', legacyResultsJson(benchHistory, benchCurren
 // ---------------------------------------------------------------- data exports
 writeData('data/coverage-history.json', coverageHistory);
 writeData('data/benchmarks-history.json', benchHistory);
+writeData('data/roadmap-history.json', roadmapHistory);
+if (roadmap) writeData('data/roadmap.json', { ...snapshot(roadmap), status: roadmap.overall.status });
 if (meta) writeData('data/latest.json', { meta, coverage: coverage ? { total: coverage.total, tests: coverage.tests } : null, docs: docs ? { stats: docs.stats } : null });
 
 // ---------------------------------------------------------------- 404 + legacy redirects
@@ -119,4 +133,4 @@ fs.cpSync(path.join(ROOT, 'src', 'assets'), path.join(out, 'assets'), { recursiv
 fs.writeFileSync(path.join(out, '.nojekyll'), '');
 
 console.log(`Built ${pageCount} pages into ${path.relative(ROOT, out) || out} (base ${url('')})`);
-console.log(`  docs: ${docs ? 'yes' : 'no'} · coverage: ${coverage ? 'current' : 'history only'}${hasReport ? ' + report' : ''} · benchmarks: ${benchCurrent ? 'current' : 'history only'} · legacy redirects: ${Object.keys(redirects).length}`);
+console.log(`  roadmap: ${roadmap ? roadmap.overall.status : 'no'} · docs: ${docs ? 'yes' : 'no'} · coverage: ${coverage ? 'current' : 'history only'}${hasReport ? ' + report' : ''} · benchmarks: ${benchCurrent ? 'current' : 'history only'} · legacy redirects: ${Object.keys(redirects).length}`);

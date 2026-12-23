@@ -1,10 +1,11 @@
 /**
- * Landing page: the state of all three areas at a glance.
+ * Landing page: the state of all areas at a glance.
  */
 import { esc, url, badge, panel, statTile, pageHeader, fmtInt, fmtPct, fmtDate, fmtMs, icon, empty } from '../html.js';
 import { sparkline } from '../charts.js';
 import { coverageSeries, coverageTrendChart } from './coverage.js';
 import { benchmarkRuns } from './benchmarks.js';
+import { roadmapCard } from './roadmap.js';
 
 const STEP_INFO = {
   docs: { label: 'API reference', cmd: 'jsdoc -c jsdoc.json -X', href: 'docs/' },
@@ -12,7 +13,7 @@ const STEP_INFO = {
   benchmarks: { label: 'Benchmarks', cmd: 'node benches/run.js --json', href: 'benchmarks/' },
 };
 
-export function overviewPage({ meta, docs, coverage, coverageHistory, benchHistory, benchCurrent }) {
+export function overviewPage({ meta, docs, coverage, coverageHistory, benchHistory, benchCurrent, roadmap }) {
   const covRuns = coverageSeries(coverageHistory, coverage, meta);
   const cov = covRuns[covRuns.length - 1];
   const benchRuns = benchmarkRuns(benchHistory, benchCurrent, meta);
@@ -27,6 +28,9 @@ export function overviewPage({ meta, docs, coverage, coverageHistory, benchHisto
       <div class="area-body">${lines}</div>
       <div class="area-foot">Open ${icon('ext', 'icon-sm')}</div>
     </a>`;
+
+  const plan = roadmapCard(roadmap);
+  const planArea = area({ href: 'roadmap/', title: 'Roadmap', status: plan.status ?? badge('neutral', 'not collected'), lines: plan.lines });
 
   const docsArea = area({
     href: 'docs/',
@@ -71,12 +75,12 @@ export function overviewPage({ meta, docs, coverage, coverageHistory, benchHisto
   return `${pageHeader({
     eyebrow: 'Avenx.js',
     title: 'Developer Dashboard',
-    lede: 'API reference, test coverage and performance benchmarks of the Avenx.js framework, generated from the source in one pipeline.',
+    lede: 'Roadmap of the whole ecosystem, and API reference, test coverage and performance benchmarks of the framework, generated in one pipeline.',
     meta: meta
       ? `<span>Built from <a href="https://github.com/${esc(meta.upstream.repository)}/commit/${esc(meta.upstream.commit)}"><code>${esc(meta.upstream.commit.slice(0, 7))}</code></a> · ${esc(meta.upstream.subject)}</span><span>${esc(meta.upstream.package)} ${esc(meta.upstream.version)}</span><span>Collected ${fmtDate(meta.collectedAt, true)}</span>`
       : '<span>Built from the recorded history only; no upstream checkout was collected.</span>',
   })}
-  <div class="areas">${docsArea}${covArea}${benchArea}</div>
+  <div class="areas">${planArea}${docsArea}${covArea}${benchArea}</div>
   ${cov ? panel({ title: 'Coverage trend', sub: 'Line and branch coverage per recorded run.', body: coverageTrendChart(covRuns, ['lines', 'branches'], 220), actions: `<a class="button button-quiet" href="${url('coverage/')}">All metrics</a>` }) : ''}
   ${panel({
     title: 'Pipeline',
