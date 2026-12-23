@@ -5,6 +5,7 @@ import { esc, url, icon } from './html.js';
 
 const NAV = [
   { id: 'overview', label: 'Overview', href: '' },
+  { id: 'roadmap', label: 'Roadmap', href: 'roadmap/' },
   { id: 'docs', label: 'API Reference', href: 'docs/' },
   { id: 'coverage', label: 'Test Coverage', href: 'coverage/' },
   { id: 'benchmarks', label: 'Benchmarks', href: 'benchmarks/' },
@@ -33,7 +34,7 @@ export function layout({ title, section, body, sidebar = '', site, description =
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>${esc(fullTitle)}</title>
-<meta name="description" content="${esc(description || 'API reference, test coverage and performance benchmarks of the Avenx.js framework.')}">
+<meta name="description" content="${esc(description || 'Roadmap, API reference, test coverage and performance benchmarks of Avenx.js.')}">
 <meta name="color-scheme" content="light dark">
 <link rel="icon" href="${url('assets/favicon.svg')}" type="image/svg+xml">
 <link rel="stylesheet" href="${url('assets/styles.css')}?v=${esc(site.buildId)}">

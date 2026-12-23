@@ -29,7 +29,7 @@ for (const base of ['/', '/dev-dashboard/']) {
 }
 
 test('history files are valid and chronological', () => {
-  for (const kind of ['coverage', 'benchmarks']) {
+  for (const kind of ['coverage', 'benchmarks', 'roadmap']) {
     const data = JSON.parse(fs.readFileSync(path.join(root, 'data', kind, 'history.json'), 'utf8'));
     assert.equal(data.schemaVersion, 1);
     assert.ok(data.runs.length > 0);
