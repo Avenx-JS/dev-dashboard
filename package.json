@@ -2,7 +2,7 @@
   "name": "avenx-dev-dashboard",
   "version": "1.0.0",
   "private": true,
-  "description": "Avenx.js Developer Dashboard: API reference, test coverage and performance benchmarks in one static site.",
+  "description": "Avenx.js Developer Dashboard: roadmap, API reference, test coverage and performance benchmarks in one static site.",
   "license": "MIT",
   "type": "module",
   "engines": {
@@ -10,6 +10,7 @@
   },
   "scripts": {
     "collect": "node scripts/collect.js",
+    "collect:roadmap": "node scripts/collect-roadmap.js",
     "record": "node scripts/record.js",
     "build": "node scripts/build.js",
     "serve": "node scripts/serve.js",

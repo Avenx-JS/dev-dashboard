@@ -6,7 +6,10 @@
  * failing test file shows up on the dashboard AND turns the run red, instead of
  * either blocking the whole deployment (legacy behaviour) or passing silently.
  *
- * Usage: node scripts/status.js [--from .cache/collected]
+ * With --roadmap-only, the steps that did not run in this workflow run are
+ * left out: their failures were reported by the run that collected them.
+ *
+ * Usage: node scripts/status.js [--from .cache/collected] [--roadmap-only]
  */
 import fs from 'node:fs';
 import path from 'node:path';
@@ -20,6 +23,9 @@ if (!fs.existsSync(metaFile)) {
   process.exit(2);
 }
 const meta = JSON.parse(fs.readFileSync(metaFile, 'utf8'));
+if (process.argv.includes('--roadmap-only')) meta.steps = {};
+const roadmapFile = path.join(from, 'roadmap-status.json');
+if (fs.existsSync(roadmapFile)) meta.steps.roadmap = JSON.parse(fs.readFileSync(roadmapFile, 'utf8'));
 
 const lines = [
   '### Avenx.js Developer Dashboard',

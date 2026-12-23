@@ -15,7 +15,7 @@ export const SCHEMA_VERSION = 1;
 const file = (kind) => path.join(DATA_DIR, kind, 'history.json');
 
 /**
- * @param {'benchmarks' | 'coverage'} kind
+ * @param {'benchmarks' | 'coverage' | 'roadmap'} kind
  * @returns {{ schemaVersion: number, runs: any[] }}
  */
 export function readHistory(kind) {
@@ -28,7 +28,7 @@ export function readHistory(kind) {
 }
 
 /**
- * @param {'benchmarks' | 'coverage'} kind
+ * @param {'benchmarks' | 'coverage' | 'roadmap'} kind
  * @param {{ runs: any[] }} history
  */
 export function writeHistory(kind, history) {
