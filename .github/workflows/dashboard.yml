@@ -8,6 +8,8 @@
 #   Avenx-JS/test-cov       .github/workflows/static.yml       (Pages deploy)
 #   Avenx-JS/bench-results  .github/workflows/static.yml       (Pages deploy)
 #
+# Also reads milestones and issues of all Avenx.js repositories (roadmap).
+#
 # The framework is checked out read-only; nothing is pushed to another
 # repository and no personal access token is needed. See docs/ARCHITECTURE.md.
 
@@ -26,10 +28,17 @@ on:
     # legacy dev-docs.yml ran on every push to avenx-js; a workflow here cannot
     # be triggered by pushes to another repository without a token there.
     - cron: '30 3 * * *'
+    # Every three hours: refresh the roadmap from GitHub only. Everything else is
+    # taken from the cache of the last full run, so this takes about a minute.
+    - cron: '15 1-22/3 * * *'
   workflow_dispatch:
     inputs:
       record:
         description: 'Run the benchmarks and record coverage + benchmarks in data/'
+        type: boolean
+        default: false
+      roadmap_only:
+        description: 'Refresh only the roadmap'
         type: boolean
         default: false
       upstream_ref:
@@ -71,11 +80,41 @@ jobs:
       collect_status: ${{ steps.status.outputs.status }}
     env:
       RECORD: ${{ github.ref == 'refs/heads/main' && ((github.event_name == 'schedule' && github.event.schedule == '0 10 * * 6') || (github.event_name == 'workflow_dispatch' && inputs.record)) }}
+      ROADMAP_ONLY: ${{ github.event.schedule == '15 1-22/3 * * *' || (github.event_name == 'workflow_dispatch' && inputs.roadmap_only && !inputs.record) }}
     steps:
       - name: Checkout dashboard
         uses: actions/checkout@v4
 
+      # What the last full run collected. A full run replaces everything in it
+      # but the roadmap, which stays as a fallback if GitHub cannot be read.
+      - name: Restore the last collection
+        uses: actions/cache/restore@v4
+        with:
+          path: .cache/collected
+          key: collected-${{ github.run_id }}
+          restore-keys: collected-
+
+      - name: Decide what to collect
+        id: mode
+        run: |
+          if [ "$ROADMAP_ONLY" = "true" ] && [ -f .cache/collected/meta.json ] && [ -f .cache/collected/docs.json ] && [ -f .cache/collected/coverage.json ]; then
+            echo "full=false" >> "$GITHUB_OUTPUT"
+          else
+            echo "full=true" >> "$GITHUB_OUTPUT"
+            if [ -d .cache/collected ]; then find .cache/collected -mindepth 1 -maxdepth 1 ! -name roadmap.json -exec rm -rf {} +; fi
+          fi
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: ${{ env.NODE_VERSION }}
+
+      - name: Collect the roadmap
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+        run: node scripts/collect-roadmap.js
+
       - name: Checkout Avenx.js
+        if: steps.mode.outputs.full == 'true'
         uses: actions/checkout@v4
         with:
           repository: ${{ env.UPSTREAM_REPOSITORY }}
@@ -83,17 +122,21 @@ jobs:
           path: upstream
           persist-credentials: false
 
-      - uses: actions/setup-node@v4
+      - name: Restore the npm cache
+        if: steps.mode.outputs.full == 'true'
+        uses: actions/setup-node@v4
         with:
           node-version: ${{ env.NODE_VERSION }}
           cache: npm
           cache-dependency-path: upstream/package-lock.json
 
       - name: Install Avenx.js dependencies
+        if: steps.mode.outputs.full == 'true'
         working-directory: upstream
         run: npm ci --no-audit --no-fund
 
       - name: Collect API reference, coverage and benchmarks
+        if: steps.mode.outputs.full == 'true'
         run: |
           steps=docs,coverage
           if [ "$RECORD" = "true" ]; then steps="$steps,benchmarks"; fi
@@ -109,10 +152,17 @@ jobs:
           if git diff --staged --quiet; then
             echo "History unchanged."
           else
-            git commit -m "chore(data): record coverage and benchmark results"
+            git commit -m "chore(data): record coverage, benchmark and roadmap history"
             git pull --rebase --quiet origin main
             git push origin HEAD:main
           fi
+
+      - name: Keep the collection for roadmap refreshes
+        if: steps.mode.outputs.full == 'true' && github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
+        uses: actions/cache/save@v4
+        with:
+          path: .cache/collected
+          key: collected-${{ github.run_id }}-${{ github.run_attempt }}
 
       - name: Configure Pages
         id: pages
@@ -131,8 +181,10 @@ jobs:
 
       - name: Report collection status
         id: status
+        env:
+          ROADMAP_FLAG: ${{ steps.mode.outputs.full != 'true' && '--roadmap-only' || '' }}
         run: |
-          if node scripts/status.js; then echo "status=ok" >> "$GITHUB_OUTPUT"; else echo "status=failed" >> "$GITHUB_OUTPUT"; fi
+          if node scripts/status.js $ROADMAP_FLAG; then echo "status=ok" >> "$GITHUB_OUTPUT"; else echo "status=failed" >> "$GITHUB_OUTPUT"; fi
 
       - name: Upload collection logs
         if: always()
