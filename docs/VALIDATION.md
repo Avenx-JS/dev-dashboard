@@ -80,3 +80,14 @@ These need the repository pushed and settings changed, which was out of scope:
 - Runtimes on GitHub's runners; the local run took about two minutes for all three steps.
 
 Run the workflow once by hand after pushing (MIGRATION.md, step 1) to close these.
+
+## 7. Roadmap (2026-12-23)
+
+| Check | Result |
+| --- | --- |
+| Unit and build tests | 41 of 41 pass; 15 cover the roadmap (effort, pace, simulation, every status, dependencies, escaping, GitHub client) |
+| Live data | all six repositories read: 29 milestones, 1,381 issues; every open issue is in a milestone, checked against the REST API |
+| Internal links | no broken references in 214 pages |
+| Simulated state of 2027-01-27 | overdue, at-risk, behind and completed milestones and risks passed on to other repositories appear as intended |
+| Browser | roadmap and repository pages at 1440 px and 375 px, dark and light; no sideways scrolling of the page, no script errors |
+| Workflow file | parses; steps and conditions reviewed. **Not run on GitHub**, including the cache and the three-hour schedule |

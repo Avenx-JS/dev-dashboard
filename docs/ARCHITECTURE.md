@@ -1,6 +1,6 @@
 # Architecture
 
-The Avenx.js Developer Dashboard is one static site that shows the API reference, the test coverage and the performance benchmarks of [Avenx-JS/avenx-js](https://github.com/Avenx-JS/avenx-js). It replaces three repositories, three GitHub Pages sites and the two publishing workflows that fed them. This document records what was there before, how the replacement works and why it is built the way it is.
+The Avenx.js Developer Dashboard is one static site that shows the roadmap of all repositories (added 2026-12-23) and the API reference, the test coverage and the performance benchmarks of [Avenx-JS/avenx-js](https://github.com/Avenx-JS/avenx-js). It replaces three repositories, three GitHub Pages sites and the two publishing workflows that fed them. This document records what was there before, how the replacement works and why it is built the way it is.
 
 ## 1. What it replaces
 
@@ -60,7 +60,10 @@ Nothing is pushed to another repository. The framework repository is only read, 
 | --- | --- |
 | `.github/workflows/dashboard.yml` | The only workflow: test, collect, record, build, check, deploy, report. |
 | `scripts/collect.js` | Runs the three upstream commands in a checkout and writes `.cache/collected/`. |
-| `scripts/record.js` | Appends coverage and benchmark results to `data/*/history.json`. |
+| `scripts/collect-roadmap.js` | Reads milestones and issues of all repositories into `roadmap.json`. |
+| `scripts/lib/roadmap-source.js` | The GitHub query and the list of repositories. |
+| `scripts/lib/roadmap-model.js` | Progress, forecast, dependencies and status. Pure functions. |
+| `scripts/record.js` | Appends coverage and benchmark results and a roadmap snapshot to `data/*/history.json`. |
 | `scripts/build.js` | Renders `dist/` from `data/` and `.cache/collected/`. |
 | `scripts/check-site.js` | Fails on any broken internal link, anchor or redirect target. |
 | `scripts/status.js` | Writes the job summary; exits 1 when a collection step failed. |
@@ -84,6 +87,8 @@ Nothing is pushed to another repository. The framework repository is only read, 
 | `coverage.json` | Totals, per-directory and per-file statements, branches, functions and lines (from c8's `json-summary` reporter), and the test summary (files total/passed/failed, failing files). |
 | `coverage-report/` | The c8 HTML report, unchanged, without `tmp/`. |
 | `benchmarks.json` | `benches/run.js --json` output with a status per benchmark, the crash report, the file header description of each benchmark and the pull-request gate thresholds from `benches/regression-gate.js`. |
+| `roadmap.json` | Milestones and issues of all six repositories, with effort and priority labels and dependencies. |
+| `roadmap-status.json` | Whether the latest read of GitHub worked. |
 | `logs/` | stdout and stderr of every command. Uploaded as the `collection-logs` artifact. |
 
 ### Recorded history (`data/`, committed)
@@ -98,11 +103,13 @@ Nothing is pushed to another repository. The framework repository is only read, 
 - Benchmark run: `results`, the rows of `results.json` (`file`, `name`, `totalTime`, `avgTime`, `ops`, `timestamp`) plus `status` (`ok`, `failed`, or `unknown` for legacy runs).
 - `source.kind` is `legacy` (with `legacyCommit`, the commit in the legacy repository it was imported from) or `workflow` (with `upstreamCommit`, `version`, `node`, `runId`).
 
+`data/roadmap/history.json` has the same envelope. Each entry holds the due date, status, points and forecast of every planned milestone, so moved dates stay visible and forecasts can be compared with the outcome.
+
 `data/legacy/dev-docs-pages.json` lists the page names of the legacy API site so old links can be redirected (section 4, D9).
 
 ### Published data
 
-Besides the pages, the site serves machine-readable files: `benchmarks/results.json` (the latest run in exactly the legacy `results.json` shape), `data/coverage-history.json`, `data/benchmarks-history.json` and `data/latest.json`.
+Besides the pages, the site serves machine-readable files: `benchmarks/results.json` (the latest run in exactly the legacy `results.json` shape), `data/coverage-history.json`, `data/benchmarks-history.json`, `data/latest.json`, `data/roadmap.json` (current status of every milestone) and `data/roadmap-history.json`.
 
 ## 4. Decisions
 
@@ -127,6 +134,12 @@ Besides the pages, the site serves machine-readable files: `benchmarks/results.j
 **D10 — "Documented declarations".** The API overview shows the share of classes and functions in static, instance or global scope that carry a doc comment (inner helpers and plain member assignments are excluded; JSDoc's duplicate doclets for one ES export count once; constructor artefacts are skipped). At the time of writing: 1,341 of 1,418 (94.6 %).
 
 **D11 — Charts.** Line charts are SVG with a fixed height and stretched geometry (non-scaling strokes), with HTML axis labels and markers, so they stay legible from phone to wide screen. Every chart has a legend for two or more series, a hover tooltip, and a data table. The series colours were checked with a colour-vision-deficiency validator in light and dark mode. Benchmark changes below 10 % are not coloured, because single runs on shared runners move that much on their own (`benches/regression-gate.js` documents A/A spreads of 10–40 %).
+
+**D12 — The roadmap is read from GitHub, not maintained here.** Milestones, issues, labels and the native “blocked by” relations carry the whole plan. `scripts/collect-roadmap.js` reads them with one GraphQL query per 100 issues, using the default `GITHUB_TOKEN` (all repositories are public). Alternatives considered: GitHub Projects (needs a token with an extra scope, and a second place to maintain) and a plan file in this repository (would go stale). One failing repository fails the collection, so a partial plan is never shown.
+
+**D13 — Status from a simulation, with reasons.** A ratio of open to closed issues says nothing about time. The model draws from the past weeks of each repository instead, which needs no assumption about a distribution and shows its own uncertainty as a range. Every status lists why it was given, and too little history gives *Insufficient Data* rather than a guess. Rules and limits: [ROADMAP.md](ROADMAP.md).
+
+**D14 — Refresh the roadmap every three hours without the rest.** Collecting coverage takes minutes, reading GitHub takes seconds. A full run keeps `.cache/collected/` in the Actions cache; a roadmap run restores it, replaces only `roadmap.json` and rebuilds the site. Without a cache it falls back to a full run. If GitHub cannot be read, the last roadmap stays online with its date and a notice, and the run turns red.
 
 ## 5. History migration
 
