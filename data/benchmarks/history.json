@@ -2870,6 +2870,199 @@
      "status": "ok"
     }
    ]
+  },
+  {
+   "recordedAt": "2026-12-26T16:09:25.073Z",
+   "source": {
+    "kind": "workflow",
+    "repository": "Avenx-JS/avenx-js",
+    "upstreamCommit": "46f52b4d5e20afc6e80dc586b0e67fe6d22f7a4f",
+    "version": "1.0.0-rc.1",
+    "node": "v22.24.0",
+    "runId": "51972342230"
+   },
+   "results": [
+    {
+     "file": "atlas-build.bench.js",
+     "name": "Atlas Build",
+     "totalTime": 436.27,
+     "avgTime": 218.13,
+     "ops": 5,
+     "timestamp": "2026-12-26T16:09:25.073Z",
+     "status": "ok"
+    },
+    {
+     "file": "boundary-rendering.bench.js",
+     "name": "boundary-rendering",
+     "totalTime": 72.34,
+     "avgTime": 3.0144,
+     "ops": 332,
+     "timestamp": "2026-12-26T16:09:27.102Z",
+     "status": "ok"
+    },
+    {
+     "file": "component-parser.bench.js",
+     "name": "ComponentParser",
+     "totalTime": 718.2,
+     "avgTime": 0.7182,
+     "ops": 1392,
+     "timestamp": "2026-12-26T16:09:28.071Z",
+     "status": "ok"
+    },
+    {
+     "file": "dom-patching.bench.js",
+     "name": "DOMPatching",
+     "totalTime": 3208.3,
+     "avgTime": 0.3208,
+     "ops": 3117,
+     "timestamp": "2026-12-26T16:09:31.670Z",
+     "status": "ok"
+    },
+    {
+     "file": "event-delegation.bench.js",
+     "name": "event delegation",
+     "totalTime": 0,
+     "avgTime": 0,
+     "ops": 0,
+     "timestamp": "2026-12-26T16:09:31.918Z",
+     "status": "ok"
+    },
+    {
+     "file": "incremental-rebuild.bench.js",
+     "name": "Incremental Rebuild",
+     "totalTime": 228.28,
+     "avgTime": 114.14,
+     "ops": 9,
+     "timestamp": "2026-12-26T16:09:35.241Z",
+     "status": "ok"
+    },
+    {
+     "file": "list-rendering.bench.js",
+     "name": "list-rendering",
+     "totalTime": 61.03,
+     "avgTime": 3.3904,
+     "ops": 295,
+     "timestamp": "2026-12-26T16:09:37.017Z",
+     "status": "ok"
+    },
+    {
+     "file": "lru_cache_memory.bench.js",
+     "name": "LruCache Memory",
+     "totalTime": 20.58,
+     "avgTime": 0.0021,
+     "ops": 486018,
+     "timestamp": "2026-12-26T16:09:37.083Z",
+     "status": "ok"
+    },
+    {
+     "file": "reactivity-lookup.bench.js",
+     "name": "reactivity-lookup.bench.js",
+     "totalTime": 0,
+     "avgTime": 5.9224,
+     "ops": 0,
+     "timestamp": "2026-12-26T16:09:39.231Z",
+     "status": "ok"
+    },
+    {
+     "file": "reactivity.bench.js",
+     "name": "Reactivity",
+     "totalTime": 246.97,
+     "avgTime": 0.0049,
+     "ops": 202454,
+     "timestamp": "2026-12-26T16:09:39.635Z",
+     "status": "ok"
+    },
+    {
+     "file": "render-paths.bench.js",
+     "name": "render-paths",
+     "totalTime": 24.14,
+     "avgTime": 0.0111,
+     "ops": 89728,
+     "timestamp": "2026-12-26T16:09:42.429Z",
+     "status": "ok"
+    },
+    {
+     "file": "render-phases.bench.js",
+     "name": "render-phases",
+     "totalTime": 10.93,
+     "avgTime": 0.0127,
+     "ops": 78882,
+     "timestamp": "2026-12-26T16:09:44.088Z",
+     "status": "ok"
+    },
+    {
+     "file": "render-scenarios.bench.js",
+     "name": "render-scenarios",
+     "totalTime": 38.45,
+     "avgTime": 0.0202,
+     "ops": 49424,
+     "timestamp": "2026-12-26T16:09:46.168Z",
+     "status": "ok"
+    },
+    {
+     "file": "rewind-overhead.bench.js",
+     "name": "Rewind Overhead",
+     "totalTime": 306.4,
+     "avgTime": 0.001018,
+     "ops": 981903,
+     "timestamp": "2026-12-26T16:09:46.638Z",
+     "status": "ok"
+    },
+    {
+     "file": "router.bench.js",
+     "name": "Router",
+     "totalTime": 2260.3,
+     "avgTime": 0.0452,
+     "ops": 22121,
+     "timestamp": "2026-12-26T16:09:47.077Z",
+     "status": "ok"
+    },
+    {
+     "file": "security.bench.js",
+     "name": "Security",
+     "totalTime": 337.52,
+     "avgTime": 0.0105,
+     "ops": 94810,
+     "timestamp": "2026-12-26T16:09:47.617Z",
+     "status": "ok"
+    },
+    {
+     "file": "style-processor.bench.js",
+     "name": "StyleProcessor",
+     "totalTime": 204.51,
+     "avgTime": 0.0409,
+     "ops": 24448,
+     "timestamp": "2026-12-26T16:09:47.912Z",
+     "status": "ok"
+    },
+    {
+     "file": "trace-overhead.bench.js",
+     "name": "Trace Overhead",
+     "totalTime": 331.65,
+     "avgTime": 0.001003,
+     "ops": 997481,
+     "timestamp": "2026-12-26T16:09:48.404Z",
+     "status": "ok"
+    },
+    {
+     "file": "update-scaling.bench.js",
+     "name": "update-scaling",
+     "totalTime": 2205.59,
+     "avgTime": 43.2346,
+     "ops": 12,
+     "timestamp": "2026-12-26T16:09:51.024Z",
+     "status": "ok"
+    },
+    {
+     "file": "virtual-list.bench.js",
+     "name": "VirtualList",
+     "totalTime": 24.78,
+     "avgTime": 0.0495,
+     "ops": 20218,
+     "timestamp": "2026-12-26T16:09:51.241Z",
+     "status": "ok"
+    }
+   ]
   }
  ]
 }
